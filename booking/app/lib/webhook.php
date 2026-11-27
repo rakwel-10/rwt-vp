@@ -164,6 +164,17 @@ function handle_webhook(array $body): array
         $ref = null;
         $msg = '';
 
+        // A membership payment is read from the account, whatever GHL calls it:
+        // same plan = renewal, another plan = plan change, no plan = a start.
+        $current = in_array($user['membership_status'], ['active', 'past_due'], true) ? $user['membership_tier'] : null;
+        if ($tier && $tier['kind'] === 'membership' && in_array($f['event'], ['purchase', 'renewal'], true)) {
+            if ($current && $current !== $tier['slug']) {
+                $f['event'] = 'upgrade';
+            } else {
+                $f['event'] = $current ? 'renewal' : 'purchase';
+            }
+        }
+
         switch ($f['event']) {
             case 'purchase':
             case 'renewal':
@@ -186,8 +197,7 @@ function handle_webhook(array $body): array
                     $msg = "Added " . hours_label($credits) . " ({$tier['name']})";
                     break;
                 }
-                // Membership: first payment or a monthly renewal.
-                $isNew = $user['membership_tier'] !== $tier['slug'] || $user['membership_status'] !== 'active';
+                // Membership: a start (purchase) or a monthly renewal.
                 $credits = $tier['credits_per_period'] === null ? 0 : (int) $tier['credits_per_period'];
                 if ($credits > 0) {
                     $wallet = deposit_credits($uid, 'membership', $tier['slug'], $credits, null, $ref,
@@ -202,7 +212,7 @@ function handle_webhook(array $body): array
                 q('UPDATE users SET membership_tier = ?, membership_status = "active",
                      membership_started_at = IF(? OR membership_started_at IS NULL, ?, membership_started_at),
                      membership_renewed_at = ?, updated_at = ? WHERE id = ?',
-                  [$tier['slug'], $isNew && $f['event'] === 'purchase' ? 1 : 0, $n, $n, $n, $uid]);
+                  [$tier['slug'], $f['event'] === 'purchase' ? 1 : 0, $n, $n, $n, $uid]);
                 reset_guest_passes($uid, (int) $tier['guest_passes_month'], $tier['name'] . ' ' . $f['event']);
                 $user = user_by_id($uid);
                 $data = ['tier_name' => $tier['name'], 'hours_added' => $credits,

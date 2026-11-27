@@ -48,6 +48,11 @@ What each event does:
 | `payment_failed` | Membership paused (`past_due`): no new bookings until it renews. |
 | `refund` | Removes the unused hours of the pass whose `ref` matches. |
 
+For memberships, `purchase` and `renewal` are interchangeable: the portal
+looks at the account. No membership yet → a start (welcome message); same
+plan → a renewal; a different plan → a plan change. So one "every payment
+→ `purchase`" workflow covers all six products.
+
 Without a `ref`, a repeat within 10 minutes (renewals: the same day) is
 treated as the same event.
 
