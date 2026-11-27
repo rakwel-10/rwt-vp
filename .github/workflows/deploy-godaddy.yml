@@ -110,5 +110,7 @@ jobs:
             footage-masters/**
             tools/**
             README.md
+            booking/README.md
+            booking/app/config/env.example.php
             serve.js
             serve.cmd

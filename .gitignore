@@ -21,3 +21,8 @@ assets/media/elite1.png
 assets/media/elite 2.png
 assets/media/rhemawave device.webm
 assets/media/rwt-device.png
+
+# booking portal: server secrets and runtime files
+booking/app/config/env.php
+booking/app/storage/*
+!booking/app/storage/.keep
