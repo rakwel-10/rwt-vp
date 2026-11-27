@@ -1,0 +1,259 @@
+/* Radiant Wave Lounge - booking portal
+   Same materials as the funnel: Newsreader headlines closing in bronze
+   italic, Albert Sans for everything read or pressed, warm paper, copper
+   buttons. One bold element per page; everything else stays quiet. */
+
+:root{
+  --paper:#F2EBE0;
+  --ivory:#F8F3EA;
+  --ink:#27140C;
+  --ink-soft:#5E4A3E;
+  --ink-faint:#8A7566;
+  --bronze:#AA6A2E;
+  --copper:#84401A;
+  --btn-top:#AC6233;
+  --btn-low:#934F23;
+  --line:#C79E74;
+  --hair:#E3D3BF;
+  --ok:#3F6B4E;
+  --warn:#9A3B1E;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r-s:8px;
+  --r-m:14px;
+  --shadow:0 1px 2px #3A200C0D, 0 14px 32px -22px #3A200C59;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background-color:var(--paper);
+  background-image:radial-gradient(55% 45% at 100% 100%, #D9A57A2E 0%, transparent 75%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:400 1rem/1.6 var(--sans);
+}
+a{color:var(--copper);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;background:var(--ivory);padding:.5rem 1rem;z-index:9}
+
+/* ---------- frame ---------- */
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem 2rem;
+  flex-wrap:wrap;
+  padding:1.1rem clamp(1.25rem,4vw,3rem);
+  border-bottom:1px solid var(--hair);
+}
+.mark{
+  font:500 1.3rem/1 var(--serif);
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-.01em;
+}
+.mark em{color:var(--bronze);font-style:italic}
+.mark__tag{
+  font:600 .72rem/1 var(--sans);
+  color:var(--ivory);
+  background:var(--ink);
+  border-radius:99px;
+  padding:.3rem .55rem;
+  vertical-align:.25em;
+  margin-left:.4rem;
+}
+.nav{display:flex;align-items:center;gap:.25rem 1.4rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.nav a{color:var(--ink-soft);text-decoration:none;padding:.35rem 0;border-bottom:1.5px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--bronze)}
+.nav__out{margin:0}
+.nav__out button{
+  font:inherit;color:var(--ink-faint);background:none;border:0;padding:.35rem 0;cursor:pointer;
+}
+.nav__out button:hover{color:var(--ink)}
+
+.page{
+  flex:1;
+  width:100%;
+  max-width:62rem;
+  margin:0 auto;
+  padding:clamp(2rem,6vh,4rem) clamp(1.25rem,4vw,3rem) 4rem;
+}
+.page--narrow{max-width:34rem}
+.page--wide{max-width:84rem}
+
+.foot{
+  border-top:1px solid var(--hair);
+  padding:1.5rem clamp(1.25rem,4vw,3rem) 2rem;
+  font-size:.82rem;
+  color:var(--ink-faint);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:.5rem 2rem;
+}
+.foot p{margin:0}
+.foot a{color:var(--ink-faint);margin-right:1rem}
+.foot a:hover{color:var(--ink)}
+
+/* ---------- type ---------- */
+.head{
+  font:400 clamp(2.1rem,4.2vw,3.2rem)/1.05 var(--serif);
+  letter-spacing:-.018em;
+  margin:0 0 1.1rem;
+  text-wrap:balance;
+}
+.head em{color:var(--bronze);font-style:italic}
+h2,.h2{
+  font:500 clamp(1.35rem,2vw,1.6rem)/1.2 var(--serif);
+  letter-spacing:-.01em;
+  margin:2.5rem 0 .9rem;
+}
+h3{font:600 1rem/1.4 var(--sans);margin:1.5rem 0 .5rem}
+.lede{font-size:1.12rem;color:var(--ink-soft);max-width:38rem;margin:0 0 2rem}
+.muted{color:var(--ink-faint)}
+.small{font-size:.875rem}
+p{max-width:40rem}
+
+/* ---------- notices ---------- */
+.notice{
+  border-left:3px solid var(--ok);
+  background:#EDF1EA;
+  padding:.8rem 1.1rem;
+  border-radius:0 var(--r-s) var(--r-s) 0;
+  margin:0 0 2rem;
+  max-width:none;
+}
+.notice--error{border-color:var(--warn);background:#F6E6DE}
+.notice--info{border-color:var(--line);background:var(--ivory)}
+
+/* ---------- forms ---------- */
+.field{display:block;margin:0 0 1.25rem}
+.field__label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.field__hint{display:block;font-size:.85rem;color:var(--ink-faint);margin-top:.35rem}
+input[type=email],input[type=text],input[type=number],input[type=date],input[type=time],input[type=url],select,textarea{
+  width:100%;
+  font:inherit;
+  color:var(--ink);
+  background:#FFFCF7;
+  border:1px solid var(--line);
+  border-radius:var(--r-s);
+  padding:.8rem .95rem;
+  min-height:3rem;
+}
+textarea{min-height:8rem;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bronze);outline-offset:1px;border-color:var(--bronze)}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;margin:0 0 1.25rem;cursor:pointer}
+.check input{width:1.15rem;height:1.15rem;margin:.2rem 0 0;accent-color:var(--btn-low);flex:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  min-height:3rem;
+  padding:.8rem 1.6rem;
+  font:600 1rem/1.2 var(--sans);
+  color:#fff;
+  background:linear-gradient(180deg,var(--btn-top) 0%,var(--btn-low) 100%);
+  border:1px solid var(--btn-low);
+  border-radius:var(--r-s);
+  box-shadow:0 2px 4px #3A200C14,0 14px 26px -18px #5A2E1099;
+  text-decoration:none;
+  cursor:pointer;
+  transition:translate .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover{color:#fff;translate:0 -1px;background:linear-gradient(180deg,#B66B3A 0%,#8A4920 100%)}
+.btn:active{translate:0 0}
+.btn[disabled]{opacity:.45;cursor:not-allowed;translate:0}
+.btn--wide{width:100%}
+.btn--quiet{
+  color:var(--ink);
+  background:#FAF2E6;
+  border-color:#CC916C;
+  box-shadow:none;
+}
+.btn--quiet:hover{color:var(--ink);background:#FDF8F0;border-color:var(--copper)}
+.btn--danger{background:none;color:var(--warn);border-color:#D9A58E;box-shadow:none}
+.btn--danger:hover{color:#fff;background:var(--warn);border-color:var(--warn)}
+.btn--sm{min-height:2.3rem;padding:.4rem .9rem;font-size:.88rem}
+.linkbtn{font:inherit;color:var(--copper);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+
+/* ---------- panels ---------- */
+.panel{
+  background:var(--ivory);
+  border:1px solid var(--hair);
+  border-radius:var(--r-m);
+  padding:clamp(1.25rem,3vw,2rem);
+  box-shadow:var(--shadow);
+}
+
+/* ---------- the balance (the one bold thing on the dashboard) ---------- */
+.balance{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:end;
+  gap:.5rem 2rem;
+  padding:clamp(1rem,3vh,2rem) 0 2rem;
+  border-bottom:1px solid var(--hair);
+  margin-bottom:2rem;
+}
+.balance__n{
+  font:400 clamp(5.5rem,14vw,9.5rem)/.82 var(--serif);
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+.balance__n--word{font-size:clamp(3.4rem,8vw,5.5rem);font-style:italic;color:var(--bronze);line-height:.95}
+.balance__what{padding-bottom:.5rem}
+.balance__what strong{display:block;font:500 1.4rem/1.2 var(--serif)}
+.balance__what span{color:var(--ink-soft)}
+@media (max-width:560px){
+  .balance{grid-template-columns:1fr}
+}
+
+/* ---------- lists ---------- */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.rows > li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.5rem 1.5rem;
+  flex-wrap:wrap;
+  padding:1rem 0;
+  border-bottom:1px solid var(--hair);
+}
+.rows__main{min-width:0}
+.rows__main strong{display:block;font-weight:600}
+.rows__side{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+
+.pill{
+  display:inline-block;
+  font:600 .75rem/1 var(--sans);
+  padding:.32rem .6rem;
+  border-radius:99px;
+  background:#EADBC8;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+.pill--ok{background:#DCE7DD;color:var(--ok)}
+.pill--warn{background:#F3D9CC;color:var(--warn)}
+.pill--dark{background:var(--ink);color:var(--ivory)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+
+/* ---------- policy text ---------- */
+.prose h2{margin-top:2rem}
+.prose ul{padding-left:1.2rem;max-width:40rem}
+.prose li{margin:.35rem 0}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
