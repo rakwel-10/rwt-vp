@@ -12,7 +12,7 @@ if (PHP_VERSION_ID < 80100) {
     exit('The booking portal needs PHP 8.1 or newer (this server runs ' . PHP_VERSION . ').');
 }
 
-foreach (['util', 'db', 'settings', 'migrate', 'accounts', 'credits', 'bookings', 'ghl', 'csrf', 'auth', 'view'] as $lib) {
+foreach (['util', 'db', 'settings', 'migrate', 'accounts', 'credits', 'bookings', 'availability', 'ghl', 'csrf', 'auth', 'view'] as $lib) {
     require APP_DIR . '/lib/' . $lib . '.php';
 }
 

@@ -12,6 +12,19 @@ declare(strict_types=1);
  * request; anything GHL does not accept is retried by cron with back-off.
  */
 
+/**
+ * Every field any message can carry. Each message sends all of them (blank
+ * when they do not apply), so one sample request in GHL shows them all.
+ */
+const NOTIFY_FIELDS = [
+    'link', 'link_expires_minutes', 'link_expires_hours', 'first_time',
+    'tier_name', 'previous_tier', 'hours_added', 'hours_total', 'hours_forfeited', 'use_by',
+    'unlimited', 'guest_passes',
+    'booking_id', 'visit_date', 'visit_time', 'visit_end_time', 'visit_hours', 'visit_start_iso',
+    'guest', 'guest_name', 'hours_used', 'calendar_url', 'manage_url',
+    'refunded', 'hours_returned', 'guest_pass_returned', 'previous_date', 'previous_time',
+];
+
 /** Queue a message for GHL. */
 function notify(int $userId, string $event, array $data = [], ?int $bookingId = null): int
 {
@@ -44,7 +57,7 @@ function outbox_body(array $row): array
         'ghl_contact_id' => (string) $u['ghl_contact_id'],
         'plan'           => plan_label($u),
         'portal_url'     => url(''),
-    ] + (json_decode($row['payload'], true) ?: []);
+    ] + (json_decode($row['payload'], true) ?: []) + array_fill_keys(NOTIFY_FIELDS, '');
 }
 
 /**
