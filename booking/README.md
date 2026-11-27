@@ -32,7 +32,7 @@ booking/
   policy.php             ?slug=rules|refund-policy|terms|privacy
   ics.php                calendar file for one visit (signed link)
   api/
-    ghl-webhook.php      purchase / renewal / upgrade / cancellation / payment_failed / refund
+    ghl-webhook.php      purchase / renewal / upgrade / cancellation / payment_failed / refund (see GHL-SETUP.md)
     availability.php     open start times for a day (JSON)
   admin/
     index.php            master schedule, manual booking, walk-ins

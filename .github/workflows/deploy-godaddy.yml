@@ -97,13 +97,16 @@ jobs:
       # The booking portal's server settings, written from repository secrets
       # into booking/app/config/env.php (never committed; Apache refuses to
       # serve anything under booking/app). Secrets: BOOK_DB_NAME, BOOK_DB_USER,
-      # BOOK_DB_PASS. Without them the portal reports "config" at
+      # BOOK_DB_PASS, and for GoHighLevel BOOK_WEBHOOK_SECRET (what GHL must
+      # send) and BOOK_GHL_NOTIFY_URL (GHL inbound webhook for emails). Without the DB ones the portal reports "config" at
       # /booking/api/health.php and the funnel deploys as usual.
       - name: Write booking portal settings
         env:
           DB_NAME: ${{ secrets.BOOK_DB_NAME }}
           DB_USER: ${{ secrets.BOOK_DB_USER }}
           DB_PASS: ${{ secrets.BOOK_DB_PASS }}
+          WEBHOOK_SECRET: ${{ secrets.BOOK_WEBHOOK_SECRET }}
+          NOTIFY_URL: ${{ secrets.BOOK_GHL_NOTIFY_URL }}
         run: |
           if [ -z "$DB_NAME" ] || [ -z "$DB_USER" ] || [ -z "$DB_PASS" ]; then
             echo "::warning::BOOK_DB_NAME / BOOK_DB_USER / BOOK_DB_PASS not all set - booking portal settings not written."
@@ -118,6 +121,8 @@ jobs:
               "db_pass"  => str_replace(["\r", "\n"], "", (string) getenv("DB_PASS")),
               "base_url" => "https://radiantwavelounge.com/booking",
               "dev"      => false,
+              "ghl_webhook_secret" => $t(getenv("WEBHOOK_SECRET")),
+              "ghl_notify_url"     => $t(getenv("NOTIFY_URL")),
             ];
             file_put_contents("booking/app/config/env.php", "<?php\nreturn " . var_export($cfg, true) . ";\n");
           '
@@ -141,6 +146,7 @@ jobs:
             tools/**
             README.md
             booking/README.md
+            booking/GHL-SETUP.md
             booking/app/config/env.example.php
             serve.js
             serve.cmd
