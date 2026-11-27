@@ -80,8 +80,7 @@ function require_admin(): array
 {
     $u = require_login();
     if ($u['role'] !== 'admin') {
-        http_response_code(403);
-        exit('Not allowed.');
+        message_page('Staff only', 'Staff', 'only.', '<p class="lede">This part of the portal is for Lounge staff.</p><p><a class="btn" href="' . h(url('dashboard.php')) . '">Back to my hours</a></p>', $u, 403);
     }
     return $u;
 }
@@ -113,7 +112,7 @@ function after_login_path(?string $wanted = null): string
     if (is_string($wanted) && str_starts_with($wanted, $base) && !str_contains($wanted, '//') && !preg_match('/[\r\n]/', $wanted)) {
         return substr($wanted, strlen($base));
     }
-    return 'dashboard.php';
+    return (($_SESSION['role'] ?? '') === 'admin') ? 'admin/' : 'dashboard.php';
 }
 
 /* ---------------------------------------------------------------- links */

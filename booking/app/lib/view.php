@@ -47,6 +47,8 @@ function page_start(string $title, array $o = []): void
     <?php if ($admin): ?>
       <?= nav_link('admin/', 'Schedule', $nav === 'schedule') ?>
       <?= nav_link('admin/clients.php', 'Clients', $nav === 'clients') ?>
+      <?= nav_link('admin/blackouts.php', 'Closures', $nav === 'closures') ?>
+      <?= nav_link('admin/webhooks.php', 'Logs', $nav === 'logs') ?>
       <?= nav_link('admin/settings.php', 'Settings', $nav === 'settings') ?>
       <?= nav_link('dashboard.php', 'Guest view', false) ?>
     <?php else: ?>
