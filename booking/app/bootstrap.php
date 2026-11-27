@@ -41,6 +41,7 @@ set_exception_handler(function (Throwable $e) {
 });
 
 ensure_schema();
+ensure_env_admins();
 date_default_timezone_set(setting('timezone', 'America/New_York'));
 
 if (PHP_SAPI !== 'cli' && !defined('NO_SESSION')) {

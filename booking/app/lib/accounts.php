@@ -118,3 +118,32 @@ function plan_label(array $user): string
     }
     return 'Hour passes';
 }
+
+/**
+ * Staff accounts named in env.php (deploy secret BOOK_ADMIN_EMAILS,
+ * comma separated): each becomes an admin, created if new. Runs once per
+ * list - a marker file remembers the last list applied. Taking an email
+ * off the list does not remove admin access; do that on the client page.
+ */
+function ensure_env_admins(): void
+{
+    $list = array_values(array_unique(array_filter(array_map('normalize_email',
+        explode(',', (string) (env()['admin_emails'] ?? ''))), fn($e) => filter_var($e, FILTER_VALIDATE_EMAIL))));
+    if (!$list) {
+        return;
+    }
+    $marker = APP_DIR . '/storage/admins-' . substr(hash('sha256', implode(',', $list)), 0, 16) . '.ok';
+    if (is_file($marker)) {
+        return;
+    }
+    foreach ($list as $email) {
+        $u = user_by_email($email);
+        if ($u) {
+            q('UPDATE users SET role = "admin", is_active = 1, updated_at = ? WHERE id = ?', [ts(), $u['id']]);
+        } else {
+            q('INSERT INTO users (full_name, email, role, created_at, updated_at) VALUES (?, ?, "admin", ?, ?)',
+              ['Lounge staff', $email, ts(), ts()]);
+        }
+    }
+    @file_put_contents($marker, ts() . "\n");
+}

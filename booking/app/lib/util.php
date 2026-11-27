@@ -13,7 +13,7 @@ function env(): array
             throw new RuntimeException('Missing app/config/env.php');
         }
         $env = require $file;
-        $env += ['db_host' => 'localhost', 'dev' => false, 'base_url' => '', 'ghl_notify_url' => '', 'ghl_webhook_secret' => ''];
+        $env += ['db_host' => 'localhost', 'dev' => false, 'base_url' => '', 'ghl_notify_url' => '', 'ghl_webhook_secret' => '', 'admin_emails' => ''];
     }
     return $env;
 }
