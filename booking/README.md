@@ -1,6 +1,6 @@
 # Radiant Wave Lounge — booking portal
 
-Lives at **https://radiantwavelounge.com/booking**. Core PHP 8.2+ with PDO,
+Lives at **https://radiantwavelounge.com/booking**. Core PHP 8.1+ (runs on the hosting default 8.1; move to 8.3 when GoDaddy allows),
 MySQL/MariaDB, no build step. Deployed with the rest of the site by
 `.github/workflows/deploy-godaddy.yml` on every push to `main`.
 

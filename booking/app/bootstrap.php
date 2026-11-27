@@ -7,9 +7,9 @@ declare(strict_types=1);
 
 define('APP_DIR', __DIR__);
 
-if (PHP_VERSION_ID < 80200) {
+if (PHP_VERSION_ID < 80100) {
     http_response_code(500);
-    exit('The booking portal needs PHP 8.2 or newer (this server runs ' . PHP_VERSION . ').');
+    exit('The booking portal needs PHP 8.1 or newer (this server runs ' . PHP_VERSION . ').');
 }
 
 foreach (['util', 'db', 'settings', 'migrate', 'accounts', 'credits', 'bookings', 'ghl', 'csrf', 'auth', 'view'] as $lib) {
