@@ -182,7 +182,8 @@ main input:disabled{background:#EFE6D9;color:var(--ink-soft);border-color:var(--
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding-bottom:clamp(3.5rem,10vh,6rem);
+  padding-top:clamp(1.5rem,4vh,2.5rem);
+  padding-bottom:clamp(1.5rem,4vh,2.5rem);
 }
 
 .foot{
