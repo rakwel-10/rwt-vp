@@ -13,6 +13,7 @@ $date = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($_GET['d'] ?? $_POST['d'] 
 $back = 'admin/?d=' . $date;
 
 if (is_post()) {
+    $_SESSION['sched_form'] = in_array(post('action'), ['book', 'walkin'], true) ? post('action') : '';
     admin_action(function () use ($admin) {
         $act = post('action');
         if (in_array($act, ['completed', 'no_show', 'refund', 'forfeit'], true)) {
@@ -64,6 +65,10 @@ foreach ($rows as $b) {
 $guestsToday = array_sum(array_map(fn($b) => (int) $b['seats_used'], array_filter($rows, fn($b) => $b['status'] !== 'cancelled')));
 $isPast = $day < now()->setTime(0, 0);
 
+// Reopen the form that was just used if it came back with an error.
+$openForm = (($_SESSION['flash']['kind'] ?? '') === 'error') ? ($_SESSION['sched_form'] ?? '') : '';
+unset($_SESSION['sched_form']);
+
 admin_start('Schedule', 'schedule', $admin);
 ?>
   <div class="sched__top">
@@ -74,15 +79,21 @@ admin_start('Schedule', 'schedule', $admin);
         <?= count($rows) - count($cancelled) ?> visit<?= count($rows) - count($cancelled) === 1 ? '' : 's' ?>, <?= $guestsToday ?> chair<?= $guestsToday === 1 ? '' : 's' ?> booked in total
       </p>
     </div>
+    <div class="sched__tools">
+    <div class="sched__acts" role="group" aria-label="Add a visit">
+      <button type="button" class="btn btn--sm" data-panel="side-book" aria-expanded="<?= $openForm === 'book' ? 'true' : 'false' ?>" aria-controls="side-book">Book for a client</button>
+      <button type="button" class="btn btn--sm btn--quiet" data-panel="side-walkin" aria-expanded="<?= $openForm === 'walkin' ? 'true' : 'false' ?>" aria-controls="side-walkin">Log a walk-in</button>
+    </div>
     <form class="sched__nav" method="get" action="<?= h(url('admin/')) ?>">
       <a class="btn btn--sm btn--quiet" href="<?= h(url('admin/?d=' . $day->modify('-1 day')->format('Y-m-d'))) ?>" aria-label="Previous day">&lsaquo;</a>
       <input type="date" name="d" value="<?= h($date) ?>" aria-label="Go to date" onchange="this.form.submit()">
       <a class="btn btn--sm btn--quiet" href="<?= h(url('admin/?d=' . $day->modify('+1 day')->format('Y-m-d'))) ?>" aria-label="Next day">&rsaquo;</a>
       <?php if ($date !== now()->format('Y-m-d')): ?><a class="btn btn--sm btn--quiet" href="<?= h(url('admin/')) ?>">Today</a><?php endif; ?>
     </form>
+    </div>
   </div>
 
-  <div class="sched">
+  <div class="sched<?= $openForm ? ' has-side' : '' ?>">
     <section class="sched__day" aria-label="Visits by hour">
       <?php if (!$oh && !$byHour): ?>
         <p class="muted">The Lounge is closed on <?= h($day->format('l')) ?>s.</p>
@@ -152,8 +163,8 @@ admin_start('Schedule', 'schedule', $admin);
     </section>
 
     <aside class="sched__side">
-      <section class="panel">
-        <h2 class="side__h">Book for a client</h2>
+      <section class="panel side-form" id="side-book"<?= $openForm === 'book' ? '' : ' hidden' ?>>
+        <div class="side-form__head"><h2 class="side__h">Book for a client</h2><button type="button" class="side-form__x" data-close aria-label="Close">&times;</button></div>
         <form method="post" class="stack">
           <?= csrf_field() ?><input type="hidden" name="action" value="book">
           <label class="field"><span class="field__label">Client email</span>
@@ -174,8 +185,8 @@ admin_start('Schedule', 'schedule', $admin);
         </form>
       </section>
 
-      <section class="panel">
-        <h2 class="side__h">Walk-in</h2>
+      <section class="panel side-form" id="side-walkin"<?= $openForm === 'walkin' ? '' : ' hidden' ?>>
+        <div class="side-form__head"><h2 class="side__h">Log a walk-in</h2><button type="button" class="side-form__x" data-close aria-label="Close">&times;</button></div>
         <form method="post" class="stack">
           <?= csrf_field() ?><input type="hidden" name="action" value="walkin"><input type="hidden" name="d" value="<?= h($date) ?>">
           <label class="field"><span class="field__label">Client email</span>
@@ -191,5 +202,24 @@ admin_start('Schedule', 'schedule', $admin);
     </aside>
   </div>
   <?= client_email_options() ?>
+  <script>
+  (() => {
+    const sched = document.querySelector('.sched');
+    const btns = [...document.querySelectorAll('[data-panel]')];
+    const show = id => {
+      btns.forEach(b => {
+        const on = b.dataset.panel === id;
+        b.setAttribute('aria-expanded', on);
+        document.getElementById(b.dataset.panel).hidden = !on;
+      });
+      sched.classList.toggle('has-side', !!id);
+      if (id) document.querySelector('#' + id + ' input:not([type=hidden])').focus();
+    };
+    btns.forEach(b => b.addEventListener('click', () => show(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panel)));
+    document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', () => {
+      const id = x.closest('.side-form').id; show(null); document.querySelector('[data-panel="' + id + '"]').focus();
+    }));
+  })();
+  </script>
 <?php
 page_end();
