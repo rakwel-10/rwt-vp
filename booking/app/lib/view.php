@@ -51,16 +51,32 @@ function page_start(string $title, array $o = []): void
       <?= nav_link('admin/blackouts.php', 'Closures', $nav === 'closures') ?>
       <?= nav_link('admin/webhooks.php', 'Logs', $nav === 'logs') ?>
       <?= nav_link('admin/settings.php', 'Settings', $nav === 'settings') ?>
-      <?= nav_link('dashboard.php', 'Guest view', false) ?>
     <?php else: ?>
       <?= nav_link('dashboard.php', 'My hours', $nav === 'dashboard') ?>
       <?= nav_link('book.php', 'Book a visit', $nav === 'book') ?>
       <?= nav_link('my-bookings.php', 'My visits', $nav === 'visits') ?>
-      <?php if ($user['role'] === 'admin'): ?><?= nav_link('admin/', 'Admin', false) ?><?php endif; ?>
     <?php endif; ?>
-    <form method="post" action="<?= h(url('logout.php')) ?>" class="nav__out">
-      <?= csrf_field() ?><button type="submit">Sign out</button>
-    </form>
+    <details class="me">
+      <summary class="me__btn" aria-label="Your account">
+        <?= avatar_html($user) ?>
+        <span class="me__id"><strong><?= h($user['full_name'] ?: first_name($user)) ?></strong><span><?= h($user['email']) ?></span></span>
+      </summary>
+      <div class="me__menu">
+        <div class="me__who">
+          <?= avatar_html($user, 'lg') ?>
+          <span><strong><?= h($user['full_name'] ?: $user['email']) ?></strong>
+            <span class="small muted"><?= h($user['email']) ?></span>
+            <span class="small muted"><?= $user['role'] === 'admin' ? 'Staff account' : h(plan_label($user)) ?></span></span>
+        </div>
+        <a href="<?= h(url('profile.php')) ?>"<?= $nav === 'profile' ? ' aria-current="page"' : '' ?>>Profile and photo</a>
+        <?php if ($user['role'] === 'admin'): ?>
+          <?php if ($admin): ?><a href="<?= h(url('dashboard.php')) ?>">Guest view</a><?php else: ?><a href="<?= h(url('admin/')) ?>">Admin</a><?php endif; ?>
+        <?php endif; ?>
+        <form method="post" action="<?= h(url('logout.php')) ?>">
+          <?= csrf_field() ?><button type="submit">Sign out</button>
+        </form>
+      </div>
+    </details>
   </nav>
   <?php endif; ?>
 </header>
@@ -91,6 +107,10 @@ function page_end(array $o = []): void
   </p>
 </footer>
 </div>
+<script>
+document.addEventListener('click', e => document.querySelectorAll('details.me[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.me[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+</script>
 <?php foreach ($o['scripts'] ?? [] as $s): ?>
 <script src="<?= h(asset($s)) ?>" defer></script>
 <?php endforeach; ?>

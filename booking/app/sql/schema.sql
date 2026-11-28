@@ -62,6 +62,7 @@ CREATE TABLE users (
   email                   VARCHAR(190) NOT NULL,
   phone                   VARCHAR(40)  NULL,
   address                 VARCHAR(255) NULL,
+  avatar_file             VARCHAR(80)  NULL,
   password_hash           VARCHAR(255) NULL,
   role                    ENUM('client','admin') NOT NULL DEFAULT 'client',
   membership_tier         VARCHAR(32)  NULL,

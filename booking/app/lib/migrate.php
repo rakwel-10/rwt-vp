@@ -8,7 +8,7 @@ declare(strict_types=1);
  * check on every later request.
  */
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 function ensure_schema(): void
 {
@@ -31,6 +31,11 @@ function ensure_schema(): void
                 q("SELECT RELEASE_LOCK('rwl_booking_migrate')");
             }
         }
+    }
+    // v2: profile photos.
+    if (!(int) q_val("SELECT COUNT(*) FROM information_schema.columns
+                      WHERE table_schema = DATABASE() AND table_name = 'users' AND column_name = 'avatar_file'")) {
+        q('ALTER TABLE users ADD COLUMN avatar_file VARCHAR(80) NULL AFTER address');
     }
     // Secrets that must be unique to this installation.
     foreach (['ghl_webhook_secret' => 32, 'app_secret' => 32] as $key => $bytes) {
