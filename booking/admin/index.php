@@ -67,6 +67,7 @@ $isPast = $day < now()->setTime(0, 0);
 
 // Reopen the form that was just used if it came back with an error.
 $openForm = (($_SESSION['flash']['kind'] ?? '') === 'error') ? ($_SESSION['sched_form'] ?? '') : '';
+$openErr = $openForm ? (string) $_SESSION['flash']['msg'] : '';
 unset($_SESSION['sched_form']);
 
 admin_start('Schedule', 'schedule', $admin);
@@ -93,7 +94,7 @@ admin_start('Schedule', 'schedule', $admin);
     </div>
   </div>
 
-  <div class="sched<?= $openForm ? ' has-side' : '' ?>">
+  <div class="sched">
     <section class="sched__day" aria-label="Visits by hour">
       <?php if (!$oh && !$byHour): ?>
         <p class="muted">The Lounge is closed on <?= h($day->format('l')) ?>s.</p>
@@ -162,9 +163,9 @@ admin_start('Schedule', 'schedule', $admin);
       <?php endif; ?>
     </section>
 
-    <aside class="sched__side">
-      <section class="panel side-form" id="side-book"<?= $openForm === 'book' ? '' : ' hidden' ?>>
-        <div class="side-form__head"><h2 class="side__h">Book for a client</h2><button type="button" class="side-form__x" data-close aria-label="Close">&times;</button></div>
+      <dialog class="pop" id="side-book" aria-labelledby="side-book-h"<?= $openForm === 'book' ? ' data-open' : '' ?>>
+        <div class="pop__head"><h2 class="pop__h" id="side-book-h">Book for a <em>client</em></h2><button type="button" class="pop__x" data-close aria-label="Close">&times;</button></div>
+        <?php if ($openForm === 'book'): ?><p class="notice notice--error" role="alert" style="margin-bottom:1.25rem"><?= h($openErr) ?></p><?php endif; ?>
         <form method="post" class="stack">
           <?= csrf_field() ?><input type="hidden" name="action" value="book">
           <label class="field"><span class="field__label">Client email</span>
@@ -183,10 +184,11 @@ admin_start('Schedule', 'schedule', $admin);
           <button class="btn btn--wide" type="submit">Book</button>
           <p class="small muted">Staff bookings skip the plan's booking window and the one-hour notice. Chairs and hours still apply.</p>
         </form>
-      </section>
+      </dialog>
 
-      <section class="panel side-form" id="side-walkin"<?= $openForm === 'walkin' ? '' : ' hidden' ?>>
-        <div class="side-form__head"><h2 class="side__h">Log a walk-in</h2><button type="button" class="side-form__x" data-close aria-label="Close">&times;</button></div>
+      <dialog class="pop" id="side-walkin" aria-labelledby="side-walkin-h"<?= $openForm === 'walkin' ? ' data-open' : '' ?>>
+        <div class="pop__head"><h2 class="pop__h" id="side-walkin-h">Log a <em>walk-in</em></h2><button type="button" class="pop__x" data-close aria-label="Close">&times;</button></div>
+        <?php if ($openForm === 'walkin'): ?><p class="notice notice--error" role="alert" style="margin-bottom:1.25rem"><?= h($openErr) ?></p><?php endif; ?>
         <form method="post" class="stack">
           <?= csrf_field() ?><input type="hidden" name="action" value="walkin"><input type="hidden" name="d" value="<?= h($date) ?>">
           <label class="field"><span class="field__label">Client email</span>
@@ -195,30 +197,28 @@ admin_start('Schedule', 'schedule', $admin);
             <?php for ($n = 1; $n <= setting_int('max_visit_hours', 3); $n++): ?><option value="<?= $n ?>"><?= hours_label($n) ?></option><?php endfor; ?>
           </select></label>
           <label class="field"><span class="field__label">Note</span><input type="text" name="note" maxlength="255"></label>
-          <button class="btn btn--wide btn--quiet" type="submit">Log walk-in now</button>
+          <button class="btn btn--wide" type="submit">Log walk-in now</button>
           <p class="small muted">For Ten-Hour Pack holders. Starts at the current hour and uses their hours.</p>
         </form>
-      </section>
-    </aside>
+      </dialog>
   </div>
   <?= client_email_options() ?>
   <script>
   (() => {
-    const sched = document.querySelector('.sched');
     const btns = [...document.querySelectorAll('[data-panel]')];
-    const show = id => {
-      btns.forEach(b => {
-        const on = b.dataset.panel === id;
-        b.setAttribute('aria-expanded', on);
-        document.getElementById(b.dataset.panel).hidden = !on;
-      });
-      sched.classList.toggle('has-side', !!id);
-      if (id) document.querySelector('#' + id + ' input:not([type=hidden])').focus();
-    };
-    btns.forEach(b => b.addEventListener('click', () => show(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panel)));
-    document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', () => {
-      const id = x.closest('.side-form').id; show(null); document.querySelector('[data-panel="' + id + '"]').focus();
+    const sync = () => btns.forEach(b => b.setAttribute('aria-expanded', document.getElementById(b.dataset.panel).open));
+    btns.forEach(b => b.addEventListener('click', () => {
+      const d = document.getElementById(b.dataset.panel);
+      d.showModal(); sync();
+      d.querySelector('input:not([type=hidden])').focus();
     }));
+    document.querySelectorAll('dialog.pop').forEach(d => {
+      d.addEventListener('close', () => { sync(); document.querySelector('[data-panel="' + d.id + '"]').focus(); });
+      // a click on the dimmed area outside the window closes it
+      d.addEventListener('click', e => { if (e.target === d) d.close(); });
+      d.querySelector('[data-close]').addEventListener('click', () => d.close());
+      if (d.hasAttribute('data-open')) { d.showModal(); sync(); }
+    });
   })();
   </script>
 <?php
