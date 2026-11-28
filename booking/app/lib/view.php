@@ -38,6 +38,7 @@ function page_start(string $title, array $o = []): void
 </head>
 <body class="<?= $admin ? 'is-admin' : '' ?> <?= h($o['body_class'] ?? '') ?>">
 <a class="skip" href="#main">Skip to content</a>
+<div class="app">
 <header class="bar">
   <a class="mark" href="<?= h(url($user ? ($admin ? 'admin/' : 'dashboard.php') : 'login.php')) ?>">
     Radiant Wave <em>Lounge</em><?php if ($admin): ?> <span class="mark__tag">Admin</span><?php endif; ?>
@@ -89,6 +90,7 @@ function page_end(array $o = []): void
     <a href="mailto:hello@radiantwave.com">hello@radiantwave.com</a>
   </p>
 </footer>
+</div>
 <?php foreach ($o['scripts'] ?? [] as $s): ?>
 <script src="<?= h(asset($s)) ?>" defer></script>
 <?php endforeach; ?>

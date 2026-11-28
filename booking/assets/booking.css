@@ -22,17 +22,22 @@
   --r-s:8px;
   --r-m:14px;
   --shadow:0 1px 2px #3A200C0D, 0 14px 32px -22px #3A200C59;
+  --desk:#E2D3BF;
+  --shell:68rem;
+  --shell-r:22px;
 }
+.is-admin{--shell:82rem}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
   min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  background-color:var(--paper);
-  background-image:radial-gradient(55% 45% at 100% 100%, #D9A57A2E 0%, transparent 75%);
+  padding:clamp(0rem,3vw,2.25rem) clamp(0rem,3vw,2.25rem);
+  background-color:var(--desk);
+  background-image:
+    radial-gradient(60% 50% at 100% 100%, #C98A5A33 0%, transparent 75%),
+    radial-gradient(45% 40% at 0% 0%, #FFFFFF55 0%, transparent 70%);
   background-attachment:fixed;
   color:var(--ink);
   font:400 1rem/1.6 var(--sans);
@@ -43,14 +48,35 @@ a:hover{color:var(--ink)}
 .skip{position:absolute;left:-999px;top:0}
 .skip:focus{left:1rem;top:1rem;background:var(--ivory);padding:.5rem 1rem;z-index:9}
 
-/* ---------- frame ---------- */
+/* ---------- frame ----------
+   The portal sits in one bounded panel, like an app window on the desk:
+   fixed width, header and footer inside it. Full-bleed on phones. */
+.app{
+  width:100%;
+  max-width:var(--shell);
+  min-height:calc(100vh - 2 * clamp(0rem,3vw,2.25rem));
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  background-color:var(--paper);
+  background-image:radial-gradient(55% 40% at 100% 100%, #D9A57A24 0%, transparent 75%);
+  border:1px solid #CDB497;
+  border-radius:var(--shell-r);
+  box-shadow:0 1px 0 #FFFFFF80 inset, 0 2px 4px #3A200C0F, 0 40px 80px -40px #3A200C66;
+  overflow:clip;
+}
 .bar{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#F2EBE0F2;
+  backdrop-filter:blur(8px);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:1rem 2rem;
   flex-wrap:wrap;
-  padding:1.1rem clamp(1.25rem,4vw,3rem);
+  padding:1rem clamp(1.25rem,3.5vw,2.5rem);
   border-bottom:1px solid var(--hair);
 }
 .mark{
@@ -82,16 +108,15 @@ a:hover{color:var(--ink)}
 .page{
   flex:1;
   width:100%;
-  max-width:62rem;
   margin:0 auto;
-  padding:clamp(2rem,6vh,4rem) clamp(1.25rem,4vw,3rem) 4rem;
+  padding:clamp(2rem,5vh,3.25rem) clamp(1.25rem,3.5vw,2.5rem) 3.5rem;
 }
-.page--narrow{max-width:34rem}
-.page--wide{max-width:84rem}
+.page--narrow{max-width:36rem}
 
 .foot{
   border-top:1px solid var(--hair);
-  padding:1.5rem clamp(1.25rem,4vw,3rem) 2rem;
+  padding:1.25rem clamp(1.25rem,3.5vw,2.5rem) 1.5rem;
+  background:#EAE0D2;
   font-size:.82rem;
   color:var(--ink-faint);
   display:flex;
@@ -102,6 +127,12 @@ a:hover{color:var(--ink)}
 .foot p{margin:0}
 .foot a{color:var(--ink-faint);margin-right:1rem}
 .foot a:hover{color:var(--ink)}
+
+@media (max-width:700px){
+  body{padding:0}
+  .app{border:0;border-radius:0;box-shadow:none;min-height:100vh}
+  .bar{position:static}
+}
 
 /* ---------- type ---------- */
 .head{
