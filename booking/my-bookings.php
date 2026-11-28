@@ -105,7 +105,7 @@ if ($cancelling):
         </span>
         <span class="rows__side">
           <?php if ($tab === 'upcoming'): ?>
-            <a class="btn btn--sm btn--quiet" href="<?= h(ics_url((int) $b['id'])) ?>">Add to calendar</a>
+            <a class="btn btn--sm btn--quiet" href="<?= h(url('booked.php?id=' . (int) $b['id'])) ?>">Details</a>
             <?php if ($free): ?>
               <a class="btn btn--sm btn--quiet" href="<?= h(url('book.php?move=' . (int) $b['id'] . '&m=' . substr($b['booking_date'], 0, 7))) ?>">Move</a>
             <?php endif; ?>

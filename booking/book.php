@@ -68,15 +68,13 @@ if (is_post()) {
         }
         if ($moving) {
             $b = reschedule_booking($moving, $date, $hour, $len, null);
-            flash('Your visit has moved to ' . fmt_date($b['booking_date']) . ' at ' . fmt_time($b['start_time']));
         } else {
             if (!$rights['ok']) {
                 throw new UserError($rights['reason']);
             }
             $b = create_booking($user, $date, $hour, $len, $guest, ['guest_name' => post('guest_name')]);
-            flash('You are booked for ' . fmt_date($b['booking_date']) . ' at ' . fmt_time($b['start_time']) . ' A confirmation is on its way to your email.');
         }
-        redirect('my-bookings.php#b' . $b['id']);
+        redirect('booked.php?id=' . $b['id'] . ($moving ? '&moved=1' : ''));
     } catch (UserError $e) {
         $error = $e->getMessage();
         $user = user_by_id((int) $user['id']);

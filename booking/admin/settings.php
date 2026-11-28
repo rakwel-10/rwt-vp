@@ -21,6 +21,7 @@ $numbers = [
 $texts = [
     'business_address' => 'Lounge address (calendar files and emails)',
     'contact_email'    => 'Contact email',
+    'lounge_phone'     => 'Lounge phone for guests (optional)',
 ];
 
 if (is_post()) {
@@ -48,6 +49,7 @@ if (is_post()) {
         foreach ($texts as $key => $label) {
             $changes[$key] = trim((string) post($key));
         }
+        $changes['arrival_notes'] = mb_substr(trim(str_replace("", '', (string) post('arrival_notes'))), 0, 1500);
         if (!filter_var($changes['contact_email'], FILTER_VALIDATE_EMAIL)) {
             throw new UserError('Enter a valid contact email.');
         }
@@ -107,6 +109,9 @@ echo headline('Lounge', 'settings.');
             <input type="text" name="<?= $key ?>" value="<?= h((string) setting($key, '')) ?>" maxlength="255"></label>
         <?php endforeach; ?>
       </div>
+      <label class="field" style="max-width:40rem"><span class="field__label">Arrival notes (optional)</span>
+        <textarea name="arrival_notes" rows="5" maxlength="1500" placeholder="e.g. Free parking in front of the building. Use the side entrance; Suite 103 is on the left."><?= h((string) setting('arrival_notes', '')) ?></textarea>
+        <span class="field__hint">Shown to guests on the page after they book, under the address. Leave empty to hide it.</span></label>
     </section>
 
     <p><button class="btn" type="submit">Save settings</button></p>

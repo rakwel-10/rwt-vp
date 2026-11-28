@@ -426,3 +426,20 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-si
 .row2 > *{min-width:0}
 .row2 select,.row2 input{min-width:0}
 input[type=date]{min-width:0}
+
+/* ---------- you're booked ----------
+   The visit itself is the one large thing, set like the confirm step;
+   the practical details sit underneath in three quiet columns. */
+.booked{padding-bottom:2.25rem;border-bottom:1px solid var(--line);margin-bottom:2.25rem}
+.booked__lead{color:var(--ok);font-weight:600;margin:0 0 1rem}
+.booked__when{font:400 clamp(2.6rem,6vw,4.4rem)/1.02 var(--serif);letter-spacing:-.022em;margin:0 0 .75rem;text-wrap:balance}
+.booked__when em{color:var(--bronze);font-style:italic}
+.booked__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.booked__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem}
+@media (max-width:860px){.booked__grid{grid-template-columns:1fr}}
+.booked__grid h2{margin-top:0;font-size:1.3rem}
+.booked__grid p{margin:0 0 .85rem}
+.booked__notes{background:var(--ivory);border-left:3px solid var(--line);padding:.75rem 1rem;margin:0 0 .85rem;border-radius:0 var(--r-s) var(--r-s) 0}
+.booked__list{list-style:none;padding:0;margin:0 0 1rem}
+.booked__list li{padding:.4rem 0 .4rem 1.1rem;position:relative;border-bottom:1px solid var(--hair)}
+.booked__list li::before{content:"";position:absolute;left:0;top:1rem;width:5px;height:5px;border-radius:50%;background:var(--bronze)}
