@@ -352,7 +352,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--bronze);outline-
 .seg__opt.is-off{color:#B8A89A;cursor:not-allowed}
 .seg--guest{margin-top:1rem}
 
-.cal{max-width:25rem}
+.cal{
+  max-width:25rem;
+  background:#FFFDF9;
+  border:1px solid var(--line);
+  border-radius:var(--r-m);
+  padding:1rem 1rem .9rem;
+  box-shadow:var(--shadow);
+}
 .cal__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
 .cal__month{font:500 1.25rem/1 var(--serif)}
 .cal__nav{
@@ -376,7 +383,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--bronze);outline-
 .cal__day.is-open[aria-current="date"]::after{background:var(--ivory)}
 .cal__day.is-full{text-decoration:line-through;text-decoration-color:#CDBFB1}
 .cal__day.is-past,.cal__day.is-beyond{color:#D3C6B8}
-.cal__note{margin:.9rem 0 0}
+.cal__note{margin:.9rem 0 0;padding-top:.8rem;border-top:1px solid var(--hair)}
 
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem}
 .slot{
