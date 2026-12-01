@@ -94,6 +94,7 @@ admin_start('Schedule', 'schedule', $admin);
     </div>
   </div>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair-ic" viewBox="0 0 24 24"><path d="M6.5 11V7.5A3.5 3.5 0 0 1 10 4h4a3.5 3.5 0 0 1 3.5 3.5V11"/><path d="M4 10.5a2 2 0 0 1 2 2V14h12v-1.5a2 2 0 1 1 4 0V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5.5a2 2 0 0 1 2-2z"/><path d="M5.5 19v2M18.5 19v2"/></symbol></svg>
   <div class="sched">
     <section class="sched__day" aria-label="Visits by hour">
       <?php if (!$oh && !$byHour): ?>
@@ -111,10 +112,10 @@ admin_start('Schedule', 'schedule', $admin);
             <?php if (isset($black[$h])): ?>
               <span class="small muted"><?= h($black[$h]) ?></span>
             <?php else: ?>
-              <span class="chairs" aria-label="<?= $used ?> of <?= $cap ?> chairs booked">
-                <?php for ($i = 0; $i < $cap; $i++): ?><i class="<?= $i < $used ? 'on' : '' ?>"></i><?php endfor; ?>
+              <span class="chairs" role="img" aria-label="<?= $used ?> of <?= $cap ?> chairs booked">
+                <?php for ($i = 0; $i < $cap; $i++): ?><svg class="chair<?= $i < $used ? ' on' : '' ?>" viewBox="0 0 24 24" aria-hidden="true"><use href="#chair-ic"/></svg><?php endfor; ?>
               </span>
-              <span class="small muted"><?= $used ?> of <?= $cap ?></span>
+              <span class="small muted"><?= $used ?> of <?= $cap ?> chairs booked</span>
             <?php endif; ?>
           </div>
           <div class="hour__visits">
