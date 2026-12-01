@@ -495,7 +495,7 @@ window.FUNNEL = {
         }
       ],
       "choices": [
-        { "label": "Sounds like me", "to": "S8", "weight": "primary" },
+        { "label": "Sounds like me", "to": "S8a", "weight": "primary" },
         { "label": "What's actually in the room?", "to": "S7c" },
         { "label": "Show me the memberships", "to": "S10" }
       ]
@@ -569,6 +569,31 @@ window.FUNNEL = {
         { "label": "I have more questions", "to": "S12" }
       ],
       "disclaimer": "Radiant Wave Technology does not diagnose, treat, prescribe, or cure anything, and makes no medical claims."
+    },
+
+    "S8a": {
+      "name": "First Time",
+      "zone": "Depth",
+      "surface": "dark",
+      "layout": "cinema",
+      "countdown": 3,
+      "note": "The V5 film: one member, in her own words, falling asleep the first time and now keeping Thursday afternoons. It sets up S8, whose copy says the same thing (most first-timers fall asleep, most are a little embarrassed), so the visitor reads S8 as confirmation of what they just watched. Lives on its own cinema slide for the same reason V6 does: a video block in a panels slide has no title card and its autoplay gets refused.",
+      "eyebrow": "Thursday afternoons",
+      "blocks": [
+        {
+          "type": "video",
+          "id": "V5",
+          "src": "assets/media/V5.mp4",
+          "hold": true,
+          "full": true,
+          "seconds": 21,
+          "words": 43,
+          "script": "The first time, I fell asleep in about 10 minutes, and I was mortified.\n\nThe girl at the desk said that happens to almost everybody.\n\nNow it's Thursday afternoons.\n\nMy whole family knows not to call me.\n\nIt's the only hour of the week that's actually mine."
+        }
+      ],
+      "choices": [
+        { "label": "Continue", "to": "S8", "weight": "primary" }
+      ]
     },
 
     "S8": {

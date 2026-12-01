@@ -575,6 +575,7 @@ half seconds and then dissolves. The count is suppressed entirely under
 | `V2.mp4` | S2, the room |
 | `V3.mp4` | S6, the insider film |
 | `V4.mp4` | S7a, "every part of you", which leads into the focus menu |
+| `V5.mp4` | S8a, the first-time film (a member falling asleep her first hour), which leads into S8 |
 | `V6.mp4` | S7c, the Mechanism cinema film ("what's actually in the room") |
 | `RWT1.mp4`, `ID-J1.mp4`, `ID-J2.mp4`, `ID-J3.mp4` | Unused: earlier cuts of the films, replaced by V1–V3 in November 2026 |
 | `lounge-floor.jpg` | S8: a real photo of the Lounge floor (web copy of `S8.png`) |
@@ -598,6 +599,10 @@ The edit sheet in S7c's slide note estimated ~35s; the delivered cut runs
 drives the placeholder-pacing timer used before a block has a `"src"`
 (`assets/js/blocks.js`), so the longer runtime has no other effect now that
 V6 has one.
+
+V5 (S8a, the first-time film) was delivered on 1 December 2026: a 21s cut,
+master in `footage-masters/V5.mp4`, encoded with the command below. It plays
+on its own cinema slide between S7's "Sounds like me" and S8.
 
 V1–V4 were re-cut and re-uploaded on 13 November 2026 (the earlier masters
 are kept as `footage-masters/V1-prev-2026-11-12.mp4` etc.). The new V1 and V2
