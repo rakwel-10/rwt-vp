@@ -266,6 +266,10 @@
   function markRegistered() {
     registeredThisPage = true;
     try { localStorage.setItem(REG_KEY, new Date().toISOString()); } catch (e) { /* private mode */ }
+    /* GHL can store the contact a moment after the submit signal, so
+       look for it once now and once shortly after. */
+    adoptGhlIdentity();
+    setTimeout(adoptGhlIdentity, 1500);
   }
 
   function isRegistered() {
@@ -941,12 +945,60 @@
     return (id && g.checkout && g.checkout[id]) || '';
   }
 
+  /* The welcome form is a GHL iframe, so the funnel never sees what was
+     typed into it. But GHL's own form_embed.js, running on this page,
+     saves the submitted contact in this page's localStorage under "_ud"
+     (it does so on the "set-sticky-contacts" message). Read it back so
+     checkouts and the calendar open pre-filled. Key names vary across
+     GHL versions, so match loosely; anything unrecognised is ignored. */
+  function identityFromGhl() {
+    var raw;
+    try { raw = localStorage.getItem('_ud'); } catch (e) { return null; }
+    if (!raw) return null;
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { return null; }
+    if (d && typeof d.value !== 'undefined' && typeof d.expiry === 'number') d = d.value;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return null; } }
+    if (!d || typeof d !== 'object') return null;
+    var flat = {};
+    Object.keys(d).forEach(function (k) {
+      if (typeof d[k] === 'string') flat[k.toLowerCase().replace(/[^a-z]/g, '')] = d[k].trim();
+    });
+    var pick = function () {
+      for (var i = 0; i < arguments.length; i++) if (flat[arguments[i]]) return flat[arguments[i]];
+      return '';
+    };
+    var out = {
+      firstName: pick('firstname', 'first'),
+      lastName: pick('lastname', 'last'),
+      email: pick('email', 'emailaddress'),
+      phone: pick('phone', 'phonenumber', 'mobile')
+    };
+    var full = pick('fullname', 'name');
+    if (full && !out.firstName) {
+      var parts = full.split(/\s+/);
+      out.firstName = parts.shift();
+      if (!out.lastName) out.lastName = parts.join(' ');
+    }
+    Object.keys(out).forEach(function (k) { if (!out[k]) delete out[k]; });
+    return Object.keys(out).length ? out : null;
+  }
+
+  function adoptGhlIdentity() {
+    var g = identityFromGhl();
+    if (!g) return;
+    var have = Record.state.identity, add = {};
+    Object.keys(g).forEach(function (k) { if (!have[k]) add[k] = g[k]; });
+    if (Object.keys(add).length) Record.fill(add);
+  }
+
   function withParams(base) {
     var url;
     try { url = new URL(base, window.location.href); } catch (e) { return base; }
     var add = function (k, v) { if (v && !url.searchParams.has(k)) url.searchParams.set(k, v); };
 
     if (!CFG.ghl || CFG.ghl.prefill !== false) {
+      adoptGhlIdentity();
       var id = Record.state.identity;
       add('first_name', id.firstName);
       add('last_name', id.lastName);

@@ -180,12 +180,19 @@ engine:
 3. opens the page in the same tab, so the browser's Back button returns the
    visitor to the slide they left.
 
-**Until the GHL pages exist, every link points at `ghl-placeholder.html`**
-(`?for=pack-3`, `?for=call`, …). It is a stand-in landing page that names the
-GHL page that belongs there, shows the product, price and the details GHL
-would receive pre-filled, and has a button back to the slide the visitor left.
-Replace each link with the real GHL URL as that page goes live, and delete the
-placeholder once all seven are real.
+**All seven GHL links are live** (December 2026): the six checkouts on
+`access.radiantwavelounge.com` and the "Sales Call" calendar for every
+"Book a call". `ghl-placeholder.html` is kept as a stand-in (`?for=pack-3`,
+`?for=call`, …) to point a link at while its GHL page is being rebuilt. It
+names the GHL page that belongs there, shows the product, price and the
+details GHL would receive pre-filled, and has a button back to the slide the
+visitor left.
+
+**Where the pre-fill comes from.** The welcome form is a GHL embed, so the
+funnel never sees its fields. GHL's `form_embed.js` saves the submitted
+contact in this page's `localStorage` under `_ud`; the engine reads that back
+(`identityFromGhl` in `assets/js/engine.js`) on registration and again just
+before leaving for GHL.
 
 **A blank link is safe.** The button falls back to its `"to"`, which is the
 on-page form it always had (S14 for Lounge purchases, S16 for calls). Fill the
@@ -324,8 +331,6 @@ slides that do not exist, dead ends, and unreachable slides. Slides marked
 | `S6b` | `remaining: 11` — update weekly with the real count. Never reset it. |
 | `S11`, `S11a-c` | System prices and the MSRP/introductory comparison — confirm they are current. The expired "Ends 31 October 2026" line was removed (November 2026). |
 | `S13` | Shows "Request received" only once the webhook in `config.js` accepts the submission. Until that URL is set, visitors see "could not be sent". |
-| `access.radiantwavelounge.com` | S13r's "Explore all options" points here. The domain does not resolve yet. |
-| Video weight | The four films are ~9.5 Mbps, about 3× what 1080p web delivery needs. Re-encoding at CRF 23 would take 120MB down to roughly 25MB with little visible loss. |
 | Music weight | `bgm/2.mp3` is 2h 17m and 89MB. It streams, so a visitor only downloads what they hear, but it is a third of the repository on its own. Worth trimming. |
 | Photography | The stills are borrowed from RhemaWave. Replace them with Richmond photographs when you have them: same `{ "src", "note" }` shape. |
 | `S8b` | Testimonials, parked until written releases are signed. |

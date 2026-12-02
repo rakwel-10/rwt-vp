@@ -31,10 +31,10 @@ window.IDECIDE_CONFIG = {
      Buying an hour pack or a membership opens that product's GHL
      checkout. Home systems and every "Book a call" open the calendar.
 
-     FOR NOW every link points at ghl-placeholder.html, a stand-in page
-     that says which GHL page belongs there. Replace each one with the
-     real GoHighLevel URL as that page goes live. A blank link ('') puts
-     that button back on the funnel's own on-page form instead.
+     Every link below is the live GoHighLevel page (December 2026).
+     ghl-placeholder.html is the stand-in to point one at while its GHL
+     page is being rebuilt. A blank link ('') puts that button back on
+     the funnel's own on-page form instead.
      The keys match the offer ids in data/funnel.js. */
   ghl: {
     checkout: {
@@ -45,10 +45,12 @@ window.IDECIDE_CONFIG = {
       'vita-restore':  'https://access.radiantwavelounge.com/vita-restore',   // Vita Restore, $597 a month
       'vita-radiate':  'https://access.radiantwavelounge.com/vita-radiate'    // Vita Radiate, $897 a month
     },
-    call: 'ghl-placeholder.html?for=call',                         // GHL calendar: system sales calls and questions
+    call: 'https://api.leadconnectorhq.com/widget/booking/EshpAngxKLpxdTWkVcWC',  // GHL "Sales Call" calendar (30 min, round robin): system sales calls and questions
     /* Append first_name, last_name, email and phone (whatever the
        visitor has already given) so GHL forms and calendars open
-       pre-filled. UTM parameters are passed through either way. */
+       pre-filled. The welcome form is a GHL embed, so those come from
+       the contact GHL's script saves on submit (localStorage "_ud").
+       UTM parameters are passed through either way. */
     prefill: true
   },
 
