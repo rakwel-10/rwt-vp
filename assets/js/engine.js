@@ -162,6 +162,30 @@
       body.capturedOn = currentId;
       if (formBlock.redirectTo) body.redirectTo = formBlock.redirectTo;
 
+      /* The same facts again as flat text fields, because a GHL
+         inbound-webhook workflow maps plain top-level values far more
+         reliably than nested objects and arrays. Snake_case so they
+         read like GHL's own field names. */
+      var id = body.identity || {}, f = body.fields || {}, tags = body.tags || [];
+      var PATHS = ['OWNER', 'URGENT', 'INSIDER', 'CURIOUS', 'COLD'];
+      var focus = tags.filter(function (t) { return t.indexOf('FOCUS_') === 0; });
+      body.first_name = id.firstName || '';
+      body.last_name = id.lastName || '';
+      body.email = id.email || '';
+      body.phone = id.mobile || id.phone || '';
+      body.lead_type = tags.filter(function (t) { return PATHS.indexOf(t) !== -1; })[0] || '';
+      body.focus = focus.map(function (t) {
+        var w = t.slice(6).toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1);
+      }).join(', ');
+      body.tags_csv = tags.join(',');
+      body.event = formBlock.role === 'redirect' ? 'left_for_ghl'
+        : formBlock.role === 'terminal' ? 'exited' : 'form_submitted';
+      body.form_slide = currentId || '';
+      body.product = (body.offer && (body.offer.name || body.offer.id)) || '';
+      body.system = f.system || '';
+      body.going_to = formBlock.redirectTo || '';
+      body.path_text = (body.path || []).join(' > ');
+
       var url = (CFG.handoff && CFG.handoff.webhookUrl) || '';
 
       if (!url) {
