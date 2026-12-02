@@ -19,7 +19,7 @@ window.IDECIDE_CONFIG = {
      engine starts posting. Until then every submission is held in the
      browser and printed to the console so you can inspect the payload. */
   handoff: {
-    webhookUrl: '',            // e.g. 'https://services.leadconnectorhq.com/hooks/XXXX/webhook-trigger/YYYY'
+    webhookUrl: 'https://services.leadconnectorhq.com/hooks/y14wxEgktCr8R4Yr2dCf/webhook-trigger/OD9Sr6qXgd7riSI5953A',  // GHL workflow "iDecide Funnel – Lead Intake"
     method: 'POST',
     timeoutMs: 8000,
     /* Retry once on network failure, then keep the payload in
