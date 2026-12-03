@@ -175,7 +175,6 @@ function render_picker(): void
           <?php foreach ($starts as $h => $free): ?>
             <a class="slot" data-pick data-key="t-<?= (int) $h ?>" href="<?= h(pick(['t' => $h])) ?>"<?= $h === $hour ? ' aria-current="true"' : '' ?>>
               <span class="slot__t"><?= h(fmt_time(sprintf('%02d:00:00', $h))) ?></span>
-              <span class="slot__f"><?= (int) $free ?> of <?= $cap ?> chairs free</span>
             </a>
           <?php endforeach; ?>
         </div>
