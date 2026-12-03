@@ -337,13 +337,15 @@ INSERT INTO policy_pages (slug, title, content, updated_at) VALUES
 '<p>The Lounge is a quiet room shared by everyone in it. These few rules keep it that way.</p>
 <h2>Arriving</h2>
 <ul>
-<li>Please arrive about 10 minutes before your visit so we can welcome you and help you settle in. Your visit ends at its booked time.</li>
+<li>Please arrive 10 minutes before your visit so we can welcome you and help you settle in.</li>
+<li>Your visit ends at its booked time.</li>
 <li>Every person in the room must be registered at booking. A guest coming with a member is named on the member''s booking.</li>
 </ul>
 <h2>In the room</h2>
 <ul>
-<li>The Lounge is a quiet space. Please silence your phone and other devices before you enter.</li>
-<li>Complimentary beverages, a snack if you would like one, warm blankets and eye masks are provided.</li>
+<li>The Lounge is a quiet room. Please silence your phone and other devices before you enter.</li>
+<li>Complimentary beverage and a snack, if you would like one.</li>
+<li>A warm blanket and eye mask are provided.</li>
 </ul>
 <h2>Please note</h2>
 <ul>

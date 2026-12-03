@@ -70,9 +70,9 @@ page_start("You're booked", ['user' => $user, 'nav' => 'visits']);
     <section>
       <h2>Ready for you</h2>
       <ul class="booked__list">
-        <li>A beverage and a snack</li>
-        <li>A warm blanket</li>
-        <li>An eye mask</li>
+        <li><svg class="booked__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v3.5a5.5 5.5 0 0 1-5.5 5.5h0A5.5 5.5 0 0 1 5 13.5z"/><path d="M16 11.5h1.25a2.25 2.25 0 0 1 0 4.5H15.6"/><path d="M8.5 3.5c-.9.9.9 2.1 0 3M12.5 3.5c-.9.9.9 2.1 0 3"/><path d="M4 21.5h13"/></svg>A beverage and a snack</li>
+        <li><svg class="booked__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="14" rx="1.5"/><path d="M4 8h16M4 13h16"/><path d="M6.5 17.5V21M10 17.5V21M14 17.5V21M17.5 17.5V21"/></svg>A warm blanket</li>
+        <li><svg class="booked__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5C3 8 5 7 7.5 7c2.2 0 3.3 1.3 4.5 1.3S14.3 7 16.5 7C19 7 21 8 21 10.5c0 3-1.8 5.5-4.5 5.5-2 0-3-1.6-4.5-1.6S9.5 16 7.5 16C4.8 16 3 13.5 3 10.5z"/><path d="M6.3 11.3c.9.9 2.5.9 3.4 0M14.3 11.3c.9.9 2.5.9 3.4 0"/><path d="M3 10H1.5M21 10h1.5"/></svg>An eye mask</li>
       </ul>
       <p class="muted small">The Lounge is a quiet room. Phones on silent, please.<?php if ($firstVisit): ?> Wear whatever you find comfortable for sitting back and resting.<?php endif; ?></p>
     </section>
