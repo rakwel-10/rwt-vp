@@ -112,7 +112,7 @@ plus, by event:
 
 | event | Extra fields | Send |
 |---|---|---|
-| `welcome` | `link`, `link_expires_hours`, `tier_name`, `hours_added`, `use_by` (passes) | "Your Lounge time is ready" + the sign-in button |
+| `welcome` | `link`, `link_expires_hours`, `link_expires_days` (90), `tier_name`, `hours_added`, `use_by` (passes) | "Your Lounge time is ready" + the sign-in button |
 | `hours_added` | `link`, `tier_name`, `hours_added`, `use_by` | Returning guest bought more hours |
 | `membership_started` | `link`, `tier_name`, `hours_added`, `unlimited`, `guest_passes` | Returning guest started a membership |
 | `membership_renewed` | `tier_name`, `hours_added`, `hours_total`, `guest_passes`, `unlimited` | Monthly refill |

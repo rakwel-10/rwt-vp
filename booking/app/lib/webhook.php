@@ -303,7 +303,7 @@ function handle_webhook(array $body): array
 
 /**
  * After hours arrive, tell the guest they can book. Someone who has never
- * signed in gets a welcome link (valid 72 hours) so they go straight in.
+ * signed in gets a welcome link (valid 90 days by default) so they go straight in.
  */
 function wh_send_ready(array $user, bool $created, string $event, array $data): void
 {
@@ -311,7 +311,8 @@ function wh_send_ready(array $user, bool $created, string $event, array $data): 
     $link = create_login_link($user, 'welcome');
     notify((int) $user['id'], $firstTime ? 'welcome' : $event, $data + [
         'link' => $link,
-        'link_expires_hours' => setting_int('welcome_link_hours', 72),
+        'link_expires_hours' => setting_int('welcome_link_hours', 2160),
+        'link_expires_days' => (string) intdiv(setting_int('welcome_link_hours', 2160), 24),
         'first_time' => $firstTime ? 'yes' : 'no',
     ]);
 }

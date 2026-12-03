@@ -17,7 +17,7 @@ declare(strict_types=1);
  * when they do not apply), so one sample request in GHL shows them all.
  */
 const NOTIFY_FIELDS = [
-    'link', 'link_expires_minutes', 'link_expires_hours', 'first_time',
+    'link', 'link_expires_minutes', 'link_expires_hours', 'link_expires_days', 'first_time',
     'tier_name', 'previous_tier', 'hours_added', 'hours_total', 'hours_forfeited', 'use_by',
     'unlimited', 'guest_passes',
     'booking_id', 'visit_date', 'visit_time', 'visit_end_time', 'visit_hours', 'visit_start_iso',

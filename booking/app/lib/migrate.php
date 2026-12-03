@@ -8,7 +8,7 @@ declare(strict_types=1);
  * check on every later request.
  */
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 function ensure_schema(): void
 {
@@ -37,6 +37,9 @@ function ensure_schema(): void
                       WHERE table_schema = DATABASE() AND table_name = 'users' AND column_name = 'avatar_file'")) {
         q('ALTER TABLE users ADD COLUMN avatar_file VARCHAR(80) NULL AFTER address');
     }
+    // v3: welcome links last 90 days (were 3). Only moves the old default.
+    q("UPDATE system_settings SET setting_value = '2160', updated_at = ?
+       WHERE setting_key = 'welcome_link_hours' AND setting_value = '72'", [date('Y-m-d H:i:s')]);
     // Secrets that must be unique to this installation.
     foreach (['ghl_webhook_secret' => 32, 'app_secret' => 32] as $key => $bytes) {
         if ((string) q_val('SELECT setting_value FROM system_settings WHERE setting_key = ?', [$key]) === '') {

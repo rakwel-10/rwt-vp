@@ -122,7 +122,7 @@ function create_login_link(array $user, string $purpose = 'login', ?string $redi
 {
     $raw = random_token(32);
     $minutes = $purpose === 'welcome'
-        ? setting_int('welcome_link_hours', 72) * 60
+        ? setting_int('welcome_link_hours', 2160) * 60
         : setting_int('login_link_minutes', 20);
     q('INSERT INTO login_tokens (user_id, token_hash, purpose, redirect_to, expires_at, created_ip, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?)',

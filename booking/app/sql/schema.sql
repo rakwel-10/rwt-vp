@@ -318,7 +318,7 @@ INSERT INTO system_settings (setting_key, setting_value, updated_at) VALUES
 ('hours_sat',                 '09:00-13:00',          '2026-11-27 00:00:00'),
 ('hours_sun',                 '',                     '2026-11-27 00:00:00'),
 ('login_link_minutes',        '20',                   '2026-11-27 00:00:00'),
-('welcome_link_hours',        '72',                   '2026-11-27 00:00:00'),
+('welcome_link_hours',        '2160',                 '2026-11-27 00:00:00'),
 ('session_days',              '30',                   '2026-11-27 00:00:00'),
 -- Filled with a random value the first time the portal runs.
 ('ghl_webhook_secret',        '',                     '2026-11-27 00:00:00'),

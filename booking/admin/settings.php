@@ -17,6 +17,7 @@ $numbers = [
     'window_days_priority_3' => ['Vita Recharge books ahead (days)', '', 1, 365],
     'window_days_priority_4' => ['Hour passes book ahead (days)', '', 1, 365],
     'login_link_minutes'     => ['Sign-in link lasts (minutes)', '', 5, 1440],
+    'welcome_link_hours'     => ['Welcome email link lasts (hours)', 'The sign-in link in a new guest’s first email. 2160 hours is 90 days. Change the wording of that email in GHL to match.', 1, 2160],
 ];
 $texts = [
     'business_address' => 'Lounge address (calendar files and emails)',
